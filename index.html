@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Room for Two</title>
+<meta name="claude:search" content="An interactive handbook for small business owners who want to use Claude Duet as an assistant. Opens like a book from an illustrated cover: sixteen short chapters in two parts, one for beginners and one for people already using it (scheduled jobs, watches, channels and groups, plugins, QuickBooks, staff, standing rules), prompts that copy with one tap and change with the reader's kind of business, a practice draft, a rule builder and an FAQ. Orange, navy and cream linocut style with a shopkeeper and a paper fox in a rowboat. An independent guide, handbook or playbook by Tally Two Consulting.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="at-cover">
+
+<header>
+  <button class="lockup" data-go="cover" aria-label="Tally Two Consulting, back to the cover">
+    <svg class="mark" viewBox="0 0 400 840" aria-hidden="true"><path d="M0 92 150 0v748L0 840ZM250 92 400 0v748L250 840Z"/></svg>
+    <span>Tally Two<small>Consulting</small></span>
+  </button>
+  <nav aria-label="Handbook">
+    <a href="#chapter-1">Read</a>
+    <a href="#prompts">Prompts</a>
+    <a href="#faq">Questions</a>
+    <a class="call" href="https://tallytwo.ai/book">Book a call</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- COVER -->
+<section id="cover" aria-label="Cover">
+  <div class="stage">
+    <div class="vol" id="vol" title="Open the book">
+      <span class="back"></span><span class="fore"></span><span class="foot"></span>
+      <span class="first">Room<br>for Two</span>
+      <span class="front">
+        <span class="in"></span>
+        <span class="art">
+          <img src="img/cover.jpg" width="1000" height="1500" alt="A shopkeeper in an apron and an orange paper fox row a small boat together over a huge wave made of envelopes and invoices, with an orange sun rising">
+          <span class="ttl"><b>Room<br>for Two</b><span>The small business owner’s handbook for Claude Duet</span></span>
+        </span>
+      </span>
+    </div>
+  </div>
+  <div class="pitch">
+    <h1>Stop rowing through the paperwork alone</h1>
+    <p>Claude Duet is an assistant you text. This handbook gets it set up, shows you what to ask, and teaches it where your lines are.</p>
+    <label class="pick" for="trade">I run
+      <select id="trade" data-trade></select>
+    </label>
+    <button class="big" id="open"><svg class="ic"><use href="#i-book"/></svg><span id="openlbl">Open the book</span></button>
+    <button class="skip" data-go="part-two">Already using it? Start with part two</button>
+    <ul class="facts">
+      <li><svg class="ic"><use href="#i-book"/></svg>16 short chapters in two parts</li>
+      <li><svg class="ic"><use href="#i-copy"/></svg><span id="count">Prompts</span> to copy</li>
+      <li><svg class="ic"><use href="#i-phone"/></svg>Works on your phone</li>
+    </ul>
+    <p class="fine">An independent guide by Tally Two Consulting. It isn’t made or endorsed by Anthropic, the company behind Claude Duet.</p>
+  </div>
+</section>
+
+<!-- THE BOOK -->
+<section id="reader" aria-label="The book" hidden>
+<div class="book" id="book">
+
+<article class="spread" data-page="chapter-1" data-title="Meet your second pair of hands">
+  <div class="left">
+    <div class="stay">
+    <img src="img/ch1.jpg" width="1000" height="750" alt="The shopkeeper holds out a small apron to the fox, who has arrived at the shop door with a suitcase">
+    <div class="t">
+      <p class="num">Chapter 1</p>
+      <h2 tabindex="-1">Meet your second pair of hands</h2>
+      <p class="lede">You text it the way you’d text a good assistant. It reads the mail and calendar you connect, gets the work ready, and checks with you before the important steps.</p>
+    </div>
+    </div>
+    <p class="keep">You steer. It rows.</p>
+  </div>
+  <div class="right">
+    <h3>What it’s good for</h3>
+    <ul class="plain">
+      <li>Finding the emails you never answered, and drafting the replies</li>
+      <li>Keeping track of what you promised, and to whom</li>
+      <li>Turning a messy inbox thread into half a page you can read before a call</li>
+      <li>Making the list, the comparison or the summary while you’re with a <span data-w="c"></span></li>
+      <li>Carrying on when your phone is in your pocket. It works on its own computer in the cloud</li>
+    </ul>
+    <h3>What it won’t do</h3>
+    <ul class="plain no">
+      <li>Make phone calls or send text messages</li>
+      <li>Move money between your accounts or trade stocks</li>
+      <li>See files on your computer, unless you attach them or add a folder in the Mac app</li>
+      <li>Get everything right. Read the draft before it goes out</li>
+    </ul>
+    <h3>What you need</h3>
+    <dl>
+      <dt>A plan</dt><dd>Claude Pro, Max, Ultra or Team. Claude Duet costs nothing extra and shares your plan’s usage limits. It isn’t on the Free plan.</dd>
+      <dt>A device</dt><dd>An iPhone on iOS 26 or later, an Android phone, a newer Mac, or any computer at <a href="https://claude.ai/duet">claude.ai/duet</a>.</dd>
+      <dt>A place</dt><dd>The United States and more than 150 other countries. The UK, Switzerland and the European Economic Area are still waiting.</dd>
+    </dl>
+    <p class="fine" style="margin:12px 0 0">Checked against Anthropic’s help pages on December 29, 2026.</p>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-2" data-title="Get it on your phone" hidden>
+  <div class="left">
+    <div class="stay">
+    <img src="img/ch2.jpg" width="1000" height="750" alt="The paper fox unfolds out of a phone screen and waves" loading="lazy">
+    <div class="t">
+      <p class="num">Chapter 2</p>
+      <h2 tabindex="-1">Get it on your phone</h2>
+      <p class="lede">Five small steps. Tick them off as you go and this page remembers where you were.</p>
+    </div>
+    </div>
+    <p class="keep">Do this once, with a coffee, before you ask it for anything.</p>
+  </div>
+  <div class="right">
+    <h3>Setup list</h3>
+    <label class="tick"><input type="checkbox" id="t-app"><span><b>Install Claude Duet</b>Search the App Store or Google Play and check that the maker is Anthropic.</span></label>
+    <label class="tick"><input type="checkbox" id="t-sign"><span><b>Sign in with your Claude account</b>Apps you already connected to Claude come along with you.</span></label>
+    <label class="tick"><input type="checkbox" id="t-web"><span><b>Open it on your computer too</b>Go to <a href="https://claude.ai/duet">claude.ai/duet</a> and use the same account. It’s the same conversation.</span></label>
+    <label class="tick"><input type="checkbox" id="t-priv"><span><b>Choose your privacy setting</b>On a personal plan, open Settings, then Privacy, and decide on “Help improve our AI models”. Off means your new chats aren’t used to train future models.</span></label>
+    <label class="tick"><input type="checkbox" id="t-hi"><span><b>Introduce yourself</b>Send it the message below and answer what it asks.</span></label>
+    <div style="height:18px"></div>
+    <div data-say="intro"></div>
+    <h3>Put it one press away</h3>
+    <p>On an iPhone with an Action button, open Settings, tap <b>Action Button</b>, swipe to <b>Shortcut</b>, and choose Claude Duet. One press opens it. On any other phone, give it a spot on your first home screen.</p>
+    <p>Hands full? Record a voice message and say what you need.</p>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-3" data-title="Hand over three keys" hidden>
+  <div class="left">
+    <div class="stay">
+    <img src="img/ch3.jpg" width="1000" height="750" alt="The shopkeeper hands the fox a ring with three keys, in front of doors shaped like an envelope, a calendar and a folder" loading="lazy">
+    <div class="t">
+      <p class="num">Chapter 3</p>
+      <h2 tabindex="-1">Hand over three keys</h2>
+      <p class="lede">Mail, calendar and documents. Until those are connected it’s a clever stranger. Afterwards it knows what your week looks like.</p>
+    </div>
+    </div>
+    <p class="keep">Connect only what you’d show a new hire. You can take any key back.</p>
+  </div>
+  <div class="right">
+    <h3>Where does your email live?</h3>
+    <div class="seg" id="mailseg">
+      <button data-m="g" aria-pressed="true">Google</button>
+      <button data-m="m" aria-pressed="false">Microsoft 365</button>
+    </div>
+    <div data-mail="g">
+      <ol class="steps">
+        <li>In Claude Duet, open <b>Settings</b>, then <b>Plugins</b>. Some versions call it Connections.</li>
+        <li>Search for <b>Gmail</b>, press <b>Connect</b> and sign in with your Google account.</li>
+        <li>Do the same for <b>Google Calendar</b> and <b>Google Drive</b>. Each one is its own key.</li>
+        <li>When the button says <b>Disconnect</b>, you’re connected.</li>
+      </ol>
+    </div>
+    <div data-mail="m" hidden>
+      <ol class="steps">
+        <li>In Claude Duet, open <b>Settings</b>, then <b>Plugins</b>. Some versions call it Connections.</li>
+        <li>Search for <b>Microsoft 365</b> and press <b>Connect</b>. One key covers Outlook and OneDrive, plus SharePoint and Teams on a work account.</li>
+        <li><b>Personal address, like outlook.com or hotmail.com:</b> On Pro, Max or Ultra, connect it once from Claude on the web and choose <b>Personal account</b>. Nobody has to approve it. It covers mail, calendar and OneDrive.</li>
+        <li><b>Work or school account:</b> Microsoft wants an administrator to approve Claude once for the business. If an IT company runs your email, ask them first.</li>
+      </ol>
+    </div>
+    <h3>Check that the keys work</h3>
+    <div data-say="keys"></div>
+    <div data-say="tomorrow"></div>
+    <h3>Before you connect everything</h3>
+    <p>If you hold other people’s confidential information, like a law, medical or accounting office does, check your own duties first. That decision is yours, not the app’s.</p>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-4" data-title="Start with something small" hidden>
+  <div class="left">
+    <div class="stay">
+    <img src="img/ch4.jpg" width="1000" height="750" alt="The fox carries one envelope on a silver tray to the shopkeeper’s desk, with a mountain of paperwork behind it" loading="lazy">
+    <div class="t">
+      <p class="num">Chapter 4</p>
+      <h2 tabindex="-1">Start with something small</h2>
+      <p class="lede">Pick asks you can check in a minute. When those come back right three times running, hand over something bigger.</p>
+    </div>
+    </div>
+    <p class="keep">Nobody gives the new hire the whole mountain on Monday.</p>
+  </div>
+  <div class="right">
+    <h3>Three asks for day one</h3>
+    <div data-say="week"></div>
+    <div data-say="unanswered"></div>
+    <div data-say="reply"></div>
+    <h3>Build a better ask</h3>
+    <p>A vague ask gets a vague answer. Press the parts to add or remove them and watch the message change.</p>
+    <div class="chips" id="parts"></div>
+    <div class="built"><span id="ask"></span><button class="copy" id="askcopy"><svg class="ic"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+    <h3>Once it has earned it</h3>
+    <div data-say="promises"></div>
+    <div data-say="invoices"></div>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-5" data-title="Draw the fence" hidden>
+  <div class="left">
+    <div class="stay">
+    <img src="img/ch5.jpg" width="1000" height="750" alt="The shopkeeper draws a fence with a gate on a chalkboard while the fox takes serious notes at a small desk" loading="lazy">
+    <div class="t">
+      <p class="num">Chapter 5</p>
+      <h2 tabindex="-1">Draw the fence</h2>
+      <p class="lede">It will follow your rules, but it can’t guess them. Say them once, in plain words, and tell it when it gets one wrong.</p>
+    </div>
+    </div>
+    <p class="keep">Every correction is a rule you only have to give once.</p>
+  </div>
+  <div class="right">
+    <h3>Write your first rules</h3>
+    <p>Change the lines to fit you. The message at the bottom is ready to send.</p>
+    <label class="f" for="r-goal">What matters most this quarter<input id="r-goal"></label>
+    <label class="f" for="r-never">Never<input id="r-never"></label>
+    <label class="f" for="r-ask">Ask me before you<input id="r-ask"></label>
+    <label class="f" for="r-how">How I work<input id="r-how"></label>
+    <div class="built"><span id="rules"></span><button class="copy" id="rulecopy"><svg class="ic"><use href="#i-copy"/></svg><span>Copy my rules</span></button></div>
+    <h3>Check what it knows</h3>
+    <div data-say="know"></div>
+    <div data-say="shorter"></div>
+    <h3>Make it sound like you</h3>
+    <div data-say="voice"></div>
+    <p>You’ll find your standing rules in the app under <b>Settings</b>, then <b>Rules</b>, or under <b>Rules and instructions</b>.</p>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-6" data-title="You press Send" hidden>
+  <div class="left">
+    <div class="stay">
+    <img src="img/ch6.jpg" width="1000" height="750" alt="The fox holds a letter at the slot of a mailbox and looks back at the shopkeeper, who has a hand on a big lever" loading="lazy">
+    <div class="t">
+      <p class="num">Chapter 6</p>
+      <h2 tabindex="-1">You press Send</h2>
+      <p class="lede">It writes, you read, you decide. That’s how email and anything else with your name on it is meant to go.</p>
+    </div>
+    </div>
+    <p class="keep">Read who it’s going to before you read what it says.</p>
+  </div>
+  <div class="right">
+    <h3>Try it here</h3>
+    <p>You asked for a reply to a new <span data-w="inq"></span>. Here’s a sample draft. Change it, then send it.</p>
+    <div class="mailer">
+      <p><b>To:</b> dana@example.com</p>
+      <label class="sr" for="draft">Draft reply</label>
+      <textarea id="draft" rows="9"></textarea>
+      <div class="row">
+        <div class="chips"><button id="d-short">Shorter</button><button id="d-warm">Warmer</button></div>
+        <button class="big" id="d-send"><svg class="ic"><use href="#i-send"/></svg>Send</button>
+      </div>
+      <div class="stamp" id="stamp" hidden role="status"><b>Sent, because you said so</b><span>This was practice. Nothing left the page.</span><div class="chips"><button id="d-again">Try it again</button></div></div>
+    </div>
+    <h3>When it stops to ask</h3>
+    <ul class="plain">
+      <li>It’s built to ask before important steps, like sending an email</li>
+      <li>It’s built to ask before every payment, even if you gave it a rule</li>
+      <li>You can let it do one kind of step without asking, by setting a standing rule</li>
+    </ul>
+    <h3>When it may not</h3>
+    <p>A job you put on a schedule, or a step covered by a rule you set, can run without asking again. Start those with things that only reach you, like a Friday summary. Leave <span data-w="cs"></span> out of it until you trust it.</p>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-7" data-title="A day in the boat" hidden>
+  <div class="left">
+    <div class="stay">
+    <img src="img/ch7.jpg" width="1000" height="750" alt="At night the shopkeeper sleeps in the boat while the fox reads letters by lantern light under a full moon" loading="lazy">
+    <div class="t">
+      <p class="num">Chapter 7</p>
+      <h2 tabindex="-1">A day in the boat</h2>
+      <p class="lede">After the first week you’ll mostly stop opening it to ask. It comes to you, and it stays quiet when there’s nothing to say.</p>
+    </div>
+    </div>
+    <p class="keep">It looks in every few hours. It’s not a smoke alarm.</p>
+  </div>
+  <div class="right">
+    <h3>What a normal day looks like</h3>
+    <ol class="day">
+      <li><b>First thing</b>The morning brief: what’s on today, what came in and what needs you first. Some first steps are already drafted.</li>
+      <li><b>Every few hours</b>It looks through the apps you connected and writes only if something needs you.</li>
+      <li><b>Between jobs</b>You send a voice message from the parking lot. A bigger job shows up in the Tasks tab, where you can see what’s active and what’s waiting on you.</li>
+      <li><b>When it’s finished</b>The document, spreadsheet or page is waiting in the Make tab.</li>
+      <li><b>Evening</b>Quiet hours. No messages until they end.</li>
+    </ol>
+    <h3>Set the volume</h3>
+    <div data-say="quiet"></div>
+    <div data-say="news"></div>
+    <h3>Two weekly habits worth having</h3>
+    <div data-say="friday"></div>
+    <div data-say="wentquiet"></div>
+    <p>If you reach your plan’s usage limit, the morning brief and the check-ins pause until it resets. Big jobs use it up faster.</p>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-8" data-title="When it springs a leak" hidden>
+  <div class="left">
+    <div class="stay">
+    <img src="img/ch8.jpg" width="1000" height="750" alt="Water spurts through the boat. The shopkeeper reaches for a cork while the embarrassed fox bails with a mug" loading="lazy">
+    <div class="t">
+      <p class="num">Chapter 8</p>
+      <h2 tabindex="-1">When it springs a leak</h2>
+      <p class="lede">It will misread something sooner or later. Most problems are a missing permission or a rule you haven’t given it yet.</p>
+    </div>
+    </div>
+    <p class="keep">Tell it what went wrong. That’s usually the fix.</p>
+  </div>
+  <div class="right">
+    <h3>It got something wrong</h3>
+    <p>Say so in plain words, then turn the fix into a rule: “From now on, check the calendar before you offer times.”</p>
+    <h3>Microsoft says an administrator must approve</h3>
+    <p>Whoever runs your Microsoft account approves Claude once for the business. After that, connect again.</p>
+    <h3>It reads Outlook but can’t send</h3>
+    <p>Same person, second approval: sending is its own permission. Disconnecting and reconnecting won’t add it.</p>
+    <h3>The draft has no attachment</h3>
+    <p>It can’t attach files to Outlook mail. Let it write the draft, then add the file yourself in Outlook.</p>
+    <h3>It can’t find a document</h3>
+    <p>The file has to be in Google Drive, OneDrive or SharePoint, not only on your computer. Give it the exact file name. New files can take a while to show up.</p>
+    <h3>A connection stopped working</h3>
+    <p>Open Settings, then Plugins, find the app, press Disconnect, then Connect, and sign in again.</p>
+    <h3>An email tells it what to do</h3>
+    <p>It’s built to treat what it reads as information and not as orders, but no defense is perfect. If a message asks for money or new bank details, call the person on a number you already have.</p>
+    <h3>You want everything to stop</h3>
+    <div data-say="pause"></div>
+  </div>
+</article>
+
+<!-- PART TWO -->
+<article class="spread wide" data-page="part-two" data-title="Part two: once it’s part of your week" hidden>
+  <div class="banner words">
+    <div>
+      <p class="num">Part two, chapters 9 to 16</p>
+      <h2 tabindex="-1">Once it’s part of your week</h2>
+      <p class="lede">For people already using it. Come back here when the morning brief feels normal and you’ve sent a few of its drafts without changing much.</p>
+    </div>
+  </div>
+  <div class="sheet">
+    <h3>Pick the chapter that fits this month. You don’t need all eight.</h3>
+    <div class="jumps">
+      <button data-go="chapter-9"><em>9</em><span>Give it a standing job</span></button>
+      <button data-go="chapter-10"><em>10</em><span>Have it keep watch</span></button>
+      <button data-go="chapter-11"><em>11</em><span>Hand over the whole job</span></button>
+      <button data-go="chapter-12"><em>12</em><span>Give each subject its own room</span></button>
+      <button data-go="chapter-13"><em>13</em><span>Fill the toolbox</span></button>
+      <button data-go="chapter-14"><em>14</em><span>Connect the money</span></button>
+      <button data-go="chapter-15"><em>15</em><span>When there’s more than two in the boat</span></button>
+      <button data-go="chapter-16"><em>16</em><span>Let out some rope</span></button>
+    </div>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-9" data-title="Give it a standing job" hidden>
+  <div class="left">
+    <div class="stay">
+    <svg class="plate" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(110.0 60.0) scale(1.000)"><path fill="#f8f1df" d="M0 12 17 0V120L0 132ZM30 12 47 0V120L30 132ZM60 12 77 0V120L60 132ZM90 12 107 0V120L90 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M-12 92 119 22V44L-12 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M153 12 170 0V120L153 132ZM183 12 200 0V120L183 132ZM213 12 230 0V120L213 132ZM243 12 260 0V120L243 132Z" transform="translate(0 0)"/></g><path fill="#5b7088" d="M-20 280q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/><path fill="#1c2e4d" d="M-20 314q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/></svg>
+    <div class="t">
+      <p class="num">Chapter 9</p>
+      <h2 tabindex="-1">Give it a standing job</h2>
+      <p class="lede">If you’ve asked for the same thing three weeks running, stop asking. Put it on a schedule.</p>
+    </div>
+    </div>
+    <p class="keep">A good standing job knows when to keep quiet.</p>
+  </div>
+  <div class="right">
+    <h3>Five things to tell it</h3>
+    <ul class="plain">
+      <li><b>When:</b> the day and the time</li>
+      <li><b>Where to look:</b> your mail, your calendar, one folder</li>
+      <li><b>What to bring back:</b> a list, a draft, one number</li>
+      <li><b>When to say nothing:</b> “If there’s nothing new, don’t message me”</li>
+      <li><b>When to stop:</b> a date, or once something has happened</li>
+    </ul>
+    <h3>Jobs worth giving it</h3>
+    <div data-say="owed"></div>
+    <div data-say="evening"></div>
+    <div data-say="joblist"></div>
+    <h3>Before you schedule anything that reaches a <span data-w="c"></span></h3>
+    <p>A scheduled job won’t always stop to ask you first. Have it draft and wait, and say so in the job itself: “Show me, don’t send.” It’s still built to ask before any payment.</p>
+    <p>Scheduled jobs count toward your plan’s usage, so drop the ones you’ve stopped reading.</p>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-10" data-title="Have it keep watch" hidden>
+  <div class="left">
+    <div class="stay">
+    <svg class="plate" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(110.0 60.0) scale(1.000)"><path fill="#f8f1df" d="M0 12 17 0V120L0 132ZM30 12 47 0V120L30 132ZM60 12 77 0V120L60 132ZM90 12 107 0V120L90 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M-12 92 119 22V44L-12 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M153 12 170 0V120L153 132ZM183 12 200 0V120L183 132ZM213 12 230 0V120L213 132ZM243 12 260 0V120L243 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M141 92 272 22V44L141 114Z" transform="translate(0 0)"/></g><path fill="#5b7088" d="M-20 280q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/><path fill="#1c2e4d" d="M-20 314q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/></svg>
+    <div class="t">
+      <p class="num">Chapter 10</p>
+      <h2 tabindex="-1">Have it keep watch</h2>
+      <p class="lede">Some things you check over and over just to find out nothing has happened. Let it do the checking.</p>
+    </div>
+    </div>
+    <p class="keep">It looks when you tell it to look. In between, it isn’t watching.</p>
+  </div>
+  <div class="right">
+    <h3>What it can watch</h3>
+    <ul class="plain">
+      <li>A reply you’re waiting for</li>
+      <li>A date or a price that might change</li>
+      <li>A page on the web, like a competitor’s price list or a permit notice</li>
+      <li>Something that should have happened and hasn’t</li>
+    </ul>
+    <h3>Try one</h3>
+    <div data-say="landlord"></div>
+    <div data-say="rivals"></div>
+    <div data-say="unconfirmed"></div>
+    <h3>Where not to rely on it</h3>
+    <p>It can miss something between looks, or misjudge how urgent it is. Don’t use it for alarms, safety, or a deadline you’d lose money over. Put those on your calendar as well.</p>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-11" data-title="Hand over the whole job" hidden>
+  <div class="left">
+    <div class="stay">
+    <svg class="plate" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(78.5 60.0) scale(1.000)"><path fill="#f8f1df" d="M0 12 17 0V120L0 132ZM30 12 47 0V120L30 132ZM60 12 77 0V120L60 132ZM90 12 107 0V120L90 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M-12 92 119 22V44L-12 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M153 12 170 0V120L153 132ZM183 12 200 0V120L183 132ZM213 12 230 0V120L213 132ZM243 12 260 0V120L243 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M141 92 272 22V44L141 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M306 12 323 0V120L306 132Z" transform="translate(0 0)"/></g><path fill="#5b7088" d="M-20 280q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/><path fill="#1c2e4d" d="M-20 314q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/></svg>
+    <div class="t">
+      <p class="num">Chapter 11</p>
+      <h2 tabindex="-1">Hand over the whole job</h2>
+      <p class="lede">Part one was small asks. This is the afternoon you never get to: the supplier list, the price comparison, the guide for the new hire.</p>
+    </div>
+    </div>
+    <p class="keep">Describe the finished thing, not the steps.</p>
+  </div>
+  <div class="right">
+    <h3>What to put in the message</h3>
+    <ul class="plain">
+      <li><b>What it’s for:</b> who will use it, and to decide what</li>
+      <li><b>What to work from:</b> last year’s version, a folder, six months of email</li>
+      <li><b>What done looks like:</b> one page, a spreadsheet, five slides</li>
+      <li><b>What to leave alone:</b> who not to contact, what not to change</li>
+      <li><b>What to flag:</b> “Mark anything you’re unsure of”</li>
+    </ul>
+    <h3>Three real jobs</h3>
+    <div data-say="suppliers"></div>
+    <div data-say="guide"></div>
+    <div data-say="planfirst"></div>
+    <h3>Give it a goal, not just a task</h3>
+    <p>A task gets done once. A goal has a number and a date, and it keeps coming back to it.</p>
+    <div data-say="goal"></div>
+    <h3>Where it ends up</h3>
+    <p>The Tasks tab shows what’s running and what’s waiting on you. Finished documents, spreadsheets, slides and pages land in the Make tab, private until you share them. To send one to a <span data-w="c"></span>, open it on your computer, press <b>Share</b> and check who can open it first.</p>
+    <p>Big jobs use more of your plan. On Pro, Max and Ultra you can choose the model and how hard it works in Settings.</p>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-12" data-title="Give each subject its own room" hidden>
+  <div class="left">
+    <div class="stay">
+    <svg class="plate" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(63.5 60.0) scale(1.000)"><path fill="#f8f1df" d="M0 12 17 0V120L0 132ZM30 12 47 0V120L30 132ZM60 12 77 0V120L60 132ZM90 12 107 0V120L90 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M-12 92 119 22V44L-12 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M153 12 170 0V120L153 132ZM183 12 200 0V120L183 132ZM213 12 230 0V120L213 132ZM243 12 260 0V120L243 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M141 92 272 22V44L141 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M306 12 323 0V120L306 132ZM336 12 353 0V120L336 132Z" transform="translate(0 0)"/></g><path fill="#5b7088" d="M-20 280q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/><path fill="#1c2e4d" d="M-20 314q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/></svg>
+    <div class="t">
+      <p class="num">Chapter 12</p>
+      <h2 tabindex="-1">Give each subject its own room</h2>
+      <p class="lede">One long conversation works for a month or so. Then the lease, the late invoice and the broken freezer are all in the same place, and you’ll lose one of them.</p>
+    </div>
+    </div>
+    <p class="keep">Same helper, same memory, separate rooms.</p>
+  </div>
+  <div class="right">
+    <h3>Three places to put things</h3>
+    <ul class="plain">
+      <li><b>Your main channel:</b> the everyday questions, and anything that doesn’t have a home yet. The morning brief arrives here.</li>
+      <li><b>A channel:</b> a separate chat for one subject, like billing or the new location.</li>
+      <li><b>A group:</b> a heading that keeps related channels together, the way a drawer holds folders.</li>
+    </ul>
+    <h3>What it could look like</h3>
+    <p>Here’s a made-up landscaping company with a crew of six.</p>
+    <dl>
+      <dt>Customers</dt><dd>Estimates, Open jobs, Problems to fix</dd>
+      <dt>Office</dt><dd>Billing, Hiring, Insurance and licenses</dd>
+      <dt>Getting found</dt><dd>Social posts, Reviews, Website</dd>
+      <dt>Projects</dt><dd>The second truck, Spring open house</dd>
+      <dt>Home</dt><dd>Family trip, House repairs</dd>
+    </dl>
+    <p class="after">The bold names are groups and the rest are channels. If you work alone, start with three channels and no groups: customers, money, and the one thing you’re trying to build.</p>
+    <div data-say="mapchannels"></div>
+    <h3>When a subject earns a channel</h3>
+    <ul class="plain">
+      <li>It will go on for more than a couple of weeks</li>
+      <li>You’d keep a folder for it</li>
+      <li>It’s crowding out your everyday messages</li>
+    </ul>
+    <p>A quick question doesn’t need one. Neither does something that ends on Friday.</p>
+    <h3>Set it up in one message</h3>
+    <p>Say what the channel is for, what belongs in it, and what’s worth interrupting you for.</p>
+    <div data-say="newchannel"></div>
+    <div data-say="newgroup"></div>
+    <p>Then give the channel a standing job, so the answer lands where you’d look for it. Send this one inside the Billing channel:</p>
+    <div data-say="monday"></div>
+    <h3>Keep it tidy</h3>
+    <p>Ask the first one from your main channel when you’ve lost track. Ask the second every few months.</p>
+    <div data-say="across"></div>
+    <div data-say="quietones"></div>
+    <h3>Good to know</h3>
+    <p>Channels share one memory, so you won’t have to explain your business again. It also means a channel isn’t a private room. Don’t use one to keep a secret from the rest.</p>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-13" data-title="Fill the toolbox" hidden>
+  <div class="left">
+    <div class="stay">
+    <svg class="plate" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(48.5 60.0) scale(1.000)"><path fill="#f8f1df" d="M0 12 17 0V120L0 132ZM30 12 47 0V120L30 132ZM60 12 77 0V120L60 132ZM90 12 107 0V120L90 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M-12 92 119 22V44L-12 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M153 12 170 0V120L153 132ZM183 12 200 0V120L183 132ZM213 12 230 0V120L213 132ZM243 12 260 0V120L243 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M141 92 272 22V44L141 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M306 12 323 0V120L306 132ZM336 12 353 0V120L336 132ZM366 12 383 0V120L366 132Z" transform="translate(0 0)"/></g><path fill="#5b7088" d="M-20 280q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/><path fill="#1c2e4d" d="M-20 314q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/></svg>
+    <div class="t">
+      <p class="num">Chapter 13</p>
+      <h2 tabindex="-1">Fill the toolbox</h2>
+      <p class="lede">Chapter 3 gave it keys to your apps. A plugin teaches it a job.</p>
+    </div>
+    </div>
+    <p class="keep">A connection is a key. A plugin is the key plus the know-how.</p>
+  </div>
+  <div class="right">
+    <h3>What’s the difference?</h3>
+    <ul class="plain">
+      <li><b>A connection</b> lets it into one app, like Gmail or QuickBooks. What it does in there is up to what you ask.</li>
+      <li><b>A plugin</b> can bring ready-made jobs, the steps for doing each one well, and a list of the connections those jobs use. You ask for the job by name instead of explaining it from scratch.</li>
+    </ul>
+    <p>The app lists both under <b>Plugins</b>, so read the card to see which kind you’re looking at.</p>
+    <h3>How many are there?</h3>
+    <p>More than 2,400, counting plain connections. More than 900 of them come with ready-made skills. That was the count on Claude’s public plugins page in late December 2026, and it’s growing. You need two or three.</p>
+    <h3>Five worth a look</h3>
+    <ul class="plain">
+      <li><b>Small Business, by Anthropic:</b> Start here. It has more than 40 jobs, like chasing invoices, checking cash, getting payroll ready and sorting new leads.</li>
+      <li><b>Customer Support, by Anthropic:</b> It sorts incoming questions, drafts answers and turns the ones you’ve solved into help pages.</li>
+      <li><b>Marketing, by Anthropic:</b> It plans campaigns, writes email series and checks that everything sounds like your business.</li>
+      <li><b>Canva, by Canva:</b> It makes flyers and social posts and resizes them, in your own Canva account.</li>
+      <li><b>HubSpot Sales, by HubSpot:</b> Only if you already use HubSpot. It gets you ready for calls and drafts the follow-ups.</li>
+    </ul>
+    <h3>Add one</h3>
+    <ol class="steps">
+      <li>Open <b>Settings</b>, then <b>Plugins</b>, and search by the job you want done.</li>
+      <li>Read who makes it, what it does and which apps it wants.</li>
+      <li>Add it, then connect only the apps you need for the first job.</li>
+      <li>Try it on something real that you can check.</li>
+    </ol>
+    <p>Adding a plugin doesn’t sign you in to anything. You still connect each app yourself, and some of those apps charge for their own account. If you’re on a Team plan, whoever runs it decides which plugins you can see.</p>
+    <div data-say="whichplugin"></div>
+    <div data-say="setmeup"></div>
+    <h3>Before you trust one</h3>
+    <ul class="plain">
+      <li><b>Check the label:</b> Verified means Anthropic looked at it more closely. Community means it was screened, but not reviewed in depth. Neither one is a guarantee.</li>
+      <li><b>Check the maker:</b> The company behind it runs it and can change it later.</li>
+      <li><b>Add one at a time:</b> Use it for two weeks before you add another, so you know which one helped.</li>
+      <li><b>Take both back:</b> Removing a plugin doesn’t disconnect the apps it used. Do that separately.</li>
+    </ul>
+    <div data-say="myplugins"></div>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-14" data-title="Connect the money" hidden>
+  <div class="left">
+    <div class="stay">
+    <svg class="plate" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(45.0 63.9) scale(0.944)"><path fill="#f8f1df" d="M0 12 17 0V120L0 132ZM30 12 47 0V120L30 132ZM60 12 77 0V120L60 132ZM90 12 107 0V120L90 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M-12 92 119 22V44L-12 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M153 12 170 0V120L153 132ZM183 12 200 0V120L183 132ZM213 12 230 0V120L213 132ZM243 12 260 0V120L243 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M141 92 272 22V44L141 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M306 12 323 0V120L306 132ZM336 12 353 0V120L336 132ZM366 12 383 0V120L366 132ZM396 12 413 0V120L396 132Z" transform="translate(0 0)"/></g><path fill="#5b7088" d="M-20 280q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/><path fill="#1c2e4d" d="M-20 314q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/></svg>
+    <div class="t">
+      <p class="num">Chapter 14</p>
+      <h2 tabindex="-1">Connect the money</h2>
+      <p class="lede">Mail tells it who you’ve been talking to. Your books tell it who hasn’t paid.</p>
+    </div>
+    </div>
+    <p class="keep">Let it read the books for a month before it writes in them.</p>
+  </div>
+  <div class="right">
+    <h3>What you can connect</h3>
+    <ul class="plain">
+      <li><b>QuickBooks Online:</b> It can read your reports, such as who owes you and what you owe. It can also create and send invoices and record bills, so tell it early on to look and not change anything. The newer QuickBooks connector is still marked beta.</li>
+      <li><b>Stripe:</b> It can find unpaid invoices and draft the reminder emails for you to approve.</li>
+      <li><b>The Small Business plugin:</b> The first pick in Chapter 13. It uses whichever of these you’ve connected to chase late invoices and sum up your cash and sales.</li>
+    </ul>
+    <p>It works from a spreadsheet too, if your software isn’t on the list.</p>
+    <h3>Try these, in this order</h3>
+    <div data-say="owes"></div>
+    <div data-say="late"></div>
+    <div data-say="tight"></div>
+    <h3>What stays with you</h3>
+    <p>It won’t move money between your accounts, and it’s built to ask before it pays anyone. Someone may have paid you this morning, so check before a reminder goes out. Your accountant still signs off on the taxes.</p>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-15" data-title="When there’s more than two in the boat" hidden>
+  <div class="left">
+    <div class="stay">
+    <svg class="plate" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(45.0 63.9) scale(0.944)"><path fill="#f8f1df" d="M0 12 17 0V120L0 132ZM30 12 47 0V120L30 132ZM60 12 77 0V120L60 132ZM90 12 107 0V120L90 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M-12 92 119 22V44L-12 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M153 12 170 0V120L153 132ZM183 12 200 0V120L183 132ZM213 12 230 0V120L213 132ZM243 12 260 0V120L243 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M141 92 272 22V44L141 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M306 12 323 0V120L306 132ZM336 12 353 0V120L336 132ZM366 12 383 0V120L366 132ZM396 12 413 0V120L396 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M294 92 425 22V44L294 114Z" transform="translate(0 0)"/></g><path fill="#5b7088" d="M-20 280q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/><path fill="#1c2e4d" d="M-20 314q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/></svg>
+    <div class="t">
+      <p class="num">Chapter 15</p>
+      <h2 tabindex="-1">When there’s more than two in the boat</h2>
+      <p class="lede">Your Claude Duet reads your mail and knows your rules. So the question isn’t who can use yours. It’s who should have their own.</p>
+    </div>
+    </div>
+    <p class="keep">Share the work, not your login.</p>
+  </div>
+  <div class="right">
+    <h3>An office manager or a partner</h3>
+    <p>Anyone who signs in as you sees what you see. On a Claude Team plan, which starts at two people, each person has their own account and connects their own apps. Whoever runs the plan decides who gets Claude Duet.</p>
+    <h3>A shared inbox, like info@ or orders@</h3>
+    <ul class="plain">
+      <li><b>Microsoft 365, work account:</b> If you can open the shared mailbox in Outlook, it can search it.</li>
+      <li><b>Google, on Pro or Max:</b> If the shared address has its own Google sign-in, add it as a second account. Open the Gmail connector and choose <b>Add another account</b>. This is new and still marked beta.</li>
+      <li><b>Personal Outlook or Hotmail:</b> Shared mailboxes aren’t supported.</li>
+    </ul>
+    <p>Anthropic’s pages don’t say whether it can reply from a shared Microsoft address, or whether two people can share one Claude Duet conversation. Until they do, have it draft and let a person send, and don’t plan on sharing a conversation.</p>
+    <h3>Two prompts for a team</h3>
+    <div data-say="sharedinbox"></div>
+    <div data-say="handoff"></div>
+    <p>Decide together who answers what. If you both have a draft for the same <span data-w="c"></span>, only one of you should press Send.</p>
+  </div>
+</article>
+
+<article class="spread" data-page="chapter-16" data-title="Let out some rope" hidden>
+  <div class="left">
+    <div class="stay">
+    <svg class="plate" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(45.0 72.6) scale(0.819)"><path fill="#f8f1df" d="M0 12 17 0V120L0 132ZM30 12 47 0V120L30 132ZM60 12 77 0V120L60 132ZM90 12 107 0V120L90 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M-12 92 119 22V44L-12 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M153 12 170 0V120L153 132ZM183 12 200 0V120L183 132ZM213 12 230 0V120L213 132ZM243 12 260 0V120L243 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M141 92 272 22V44L141 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M306 12 323 0V120L306 132ZM336 12 353 0V120L336 132ZM366 12 383 0V120L366 132ZM396 12 413 0V120L396 132Z" transform="translate(0 0)"/><path fill="#fa5603" d="M294 92 425 22V44L294 114Z" transform="translate(0 0)"/><path fill="#f8f1df" d="M459 12 476 0V120L459 132Z" transform="translate(0 0)"/></g><path fill="#5b7088" d="M-20 280q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/><path fill="#1c2e4d" d="M-20 314q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0q25 -26 50 0V380H-20Z"/></svg>
+    <div class="t">
+      <p class="num">Chapter 16</p>
+      <h2 tabindex="-1">Let out some rope</h2>
+      <p class="lede">By now you say yes to some things without reading them. Those are the ones to hand over, one at a time.</p>
+    </div>
+    </div>
+    <p class="keep">Start with steps you could undo before lunch.</p>
+  </div>
+  <div class="right">
+    <h3>Three lengths of rope</h3>
+    <ol class="steps">
+      <li><b>Show me first:</b> it drafts and you send. Everything starts here.</li>
+      <li><b>Do it, then tell me:</b> for steps that are easy to undo, like archiving newsletters.</li>
+      <li><b>Just do it:</b> for the ones where you’ve stopped checking, and nothing has gone wrong.</li>
+    </ol>
+    <h3>Find out what’s ready</h3>
+    <div data-say="alwaysyes"></div>
+    <div data-say="archive"></div>
+    <div data-say="myrules"></div>
+    <h3>What no rule changes</h3>
+    <ul class="plain">
+      <li>It’s built to ask before every payment</li>
+      <li>It’s built to stop and check before higher-risk steps</li>
+      <li>It won’t trade stocks or act in someone else’s account</li>
+    </ul>
+    <h3>Take some back</h3>
+    <p>The day it gets one wrong, shorten the rope: “Go back to showing me first.” That isn’t starting over. It’s one kind of job moving back one step.</p>
+  </div>
+</article>
+
+<article class="spread wide" data-page="prompts" data-title="The prompt drawer" hidden>
+  <div class="banner">
+    <img src="img/prompts.jpg" width="1000" height="750" alt="The fox on a ladder pulls a long drawer out of a card cabinet and the cards fly up like paper birds" loading="lazy">
+    <div>
+      <p class="num"><span id="count2"></span>, worded for your business</p>
+      <h2 tabindex="-1">The prompt drawer</h2>
+      <p class="lede">Copy one, paste it into Claude Duet, and change whatever doesn’t fit.</p>
+    </div>
+  </div>
+  <div class="sheet">
+    <div class="tools">
+      <label class="f" for="trade2">I run<select id="trade2" data-trade></select></label>
+      <label class="f" for="find">Find a prompt<input id="find" type="search" placeholder="invoice, reply, meeting"></label>
+    </div>
+    <div class="chips" id="cats"></div>
+    <div class="cards" id="cards"></div>
+    <p id="none" hidden>No prompt has that word. Try a shorter one, or press All.</p>
+  </div>
+</article>
+
+<article class="spread wide" data-page="faq" data-title="Questions owners ask" hidden>
+  <div class="sheet" style="padding-top:clamp(28px,4vw,52px)">
+    <h2 tabindex="-1">Questions owners ask</h2>
+    <div class="qas">
+      <div class="qa"><h3>What does it cost?</h3><p>Nothing on top of a Claude Pro, Max, Ultra or Team plan. The App Store lists Pro at $20 a month as of December 2026.</p></div>
+      <div class="qa"><h3>Will it email my <span data-w="cs"></span> behind my back?</h3><p>It’s built to show you the message and wait. The exceptions are ones you make: a scheduled job, or a rule that says it doesn’t need to ask.</p></div>
+      <div class="qa"><h3>Is this the same as the Claude app?</h3><p>Same account, same company, different job. Claude answers when you open it. Claude Duet looks at the apps you connected and comes to you.</p></div>
+      <div class="qa"><h3>Does Anthropic train its models on my chats?</h3><p>On personal plans like Pro and Max that’s your choice, in Settings under Privacy. Turning it off covers new chats, not training that has already happened.</p></div>
+      <div class="qa"><h3>Does it work with Outlook?</h3><p>Yes. A personal Outlook or Hotmail address connects on its own on Pro, Max and Ultra. A work account needs one approval from whoever administers it. Chapter 3 has the steps.</p></div>
+      <div class="qa"><h3>Can it buy things for me?</h3><p>On Pro, Max and Ultra in the United States and some other countries, it can check out with a one-time card from Link or Shop Pay. You approve each purchase first.</p></div>
+      <div class="qa"><h3>Can it answer my phone?</h3><p>No. It can’t make phone calls or send texts.</p></div>
+      <div class="qa"><h3>What if I don’t like it?</h3><p>Turn it off in Settings on your phone, or under Settings and then Account on the web. You can delete its data from there. Your Claude account stays.</p></div>
+      <div class="qa"><h3>Who wrote this?</h3><p>Tally Two Consulting in Cedarburg, Wisconsin. We help small businesses put tools like this to work. We’re independent of Anthropic.</p></div>
+    </div>
+  </div>
+</article>
+
+<article class="spread wide" data-page="back-cover" data-title="Want help rowing?" hidden>
+  <div class="banner">
+    <img src="img/end.jpg" width="1000" height="750" alt="The shopkeeper and the fox wave from the boat as they reach a small harbor of shopfronts under an orange sun" loading="lazy" style="max-height:none">
+    <div class="end-t">
+      <h2 tabindex="-1">Want help rowing?</h2>
+      <p class="lede">Tally Two sets up Claude Duet alongside you: connected, taught your rules, and doing one real job before we leave.</p>
+      <p style="margin:22px 0 10px"><a class="big" style="background:var(--orange);color:var(--navy)" href="https://tallytwo.ai/book">Book a free 20-minute call</a></p>
+      <p>tallytwo.ai/book</p>
+    </div>
+  </div>
+  <div class="sheet" style="padding-top:26px;padding-bottom:30px">
+    <p class="fine" style="margin:0;max-width:78ch">Room for Two is an independent guide by Tally Two Consulting. It isn’t made, reviewed or endorsed by Anthropic. Claude and Claude Duet are Anthropic’s products. The app changes often, so a button may have moved since this was checked on December 29, 2026.</p>
+  </div>
+</article>
+
+</div>
+</section>
+</main>
+
+<nav class="bar" id="bar" aria-label="Pages" hidden><div>
+  <button id="tocbtn"><svg class="ic"><use href="#i-list"/></svg><span class="lbl">Contents</span><span class="sr">Open contents</span></button>
+  <button id="prev" aria-label="Previous page"><svg class="ic"><use href="#i-left"/></svg></button>
+  <div class="tally" id="tally" aria-hidden="true"></div>
+  <button class="next" id="next"><span id="nextlbl">Next</span><svg class="ic"><use href="#i-right"/></svg></button>
+</div></nav>
+
+<dialog id="toc" aria-label="Contents">
+  <div class="dh"><h2>Contents</h2><button id="tocx" aria-label="Close contents"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <ol id="toclist"></ol>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Icons: Lucide (ISC license) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+</svg>
+<script src="book.js"></script>
+</body>
+</html>
