@@ -184,7 +184,8 @@ dd a{white-space:nowrap}
 .tally i{width:9px;height:24px;background:#40557a;clip-path:polygon(0 14%,100% 0,100% 86%,0 100%)}
 .tally i.on{background:var(--orange)}
 .tally i.now{background:var(--paper)}
-@media(max-width:480px){.bar .tally{display:none}.bar .lbl{display:none}}
+@media(max-width:700px){.bar .tally{display:none}}
+@media(max-width:480px){.bar .lbl{display:none}}
 
 dialog{border:0;padding:0;width:min(560px,calc(100vw - 24px));max-height:86dvh;border-radius:10px;background:var(--paper);color:var(--navy);box-shadow:0 30px 80px rgba(0,0,0,.5)}
 dialog::backdrop{background:rgba(8,16,30,.7)}

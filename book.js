@@ -82,7 +82,7 @@ const names = pages.map(p => p.dataset.page);
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let S = {trade:'other', page:'cover', far:-1, ticks:{}, rules:{}, parts:[0], mail:'g', draft:null, cat:'All', find:''};
-let busy = false;
+let busy = false, wanted = null;
 
 const T = () => TRADES[S.trade] || TRADES.other;
 const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => T()[k] ?? m);
@@ -182,7 +182,7 @@ async function turn(from, to, dir) {
 }
 
 async function show(name, quiet) {
-  if (busy) return;
+  if (busy) { wanted = name; return; }
   let i = names.indexOf(name);
   if (name !== 'cover' && i < 0) name = 'cover';
   const from = pages.find(p => !p.hidden), was = S.page;
@@ -198,16 +198,18 @@ async function show(name, quiet) {
   if (quiet) return;
   busy = true;
   try { await turn(was === 'cover' ? null : from, to, i >= names.indexOf(was) ? 1 : -1); } catch {} finally { busy = false; }
+  const next = wanted; wanted = null;
+  if (next && next !== name) return show(next);
   to.querySelector('h2').focus({preventScroll:true});
 }
 
-// The one way in from the cover. An email step, if there is one, goes before this runs.
+// The one way in from the cover.
 function openBook() {
   if (busy) return;
   const at = names[S.last] || names[0];
   if (calm()) return show(at);
   busy = true; document.body.classList.add('opening');
-  setTimeout(() => { document.body.classList.remove('opening'); busy = false; show(at); }, 900);
+  setTimeout(() => { document.body.classList.remove('opening'); busy = false; const to = wanted || at; wanted = null; show(to); }, 900);
 }
 function step(d) {
   const i = names.indexOf(S.page) + d;
